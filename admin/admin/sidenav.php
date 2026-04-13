@@ -1,14 +1,14 @@
 <?php
 
-  if (!isset($_SESSION['admin_name'])) {
+if (!isset($_SESSION['admin_name'])) {
     $_SESSION['msg'] = "You must log in first";
     header('location: .././login.php');
-  }
-  if (isset($_GET['logout'])) {
+}
+if (isset($_GET['logout'])) {
     session_destroy();
     unset($_SESSION['admin_name']);
     header("location: .././login.php");
-  }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -21,14 +21,125 @@
     <title>
         TechShop|Admin
     </title>
-    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no'
+        name='viewport' />
     <!--     Fonts and icons     -->
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />
+    <link rel="stylesheet" type="text/css"
+        href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700|Material+Icons" />
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css">
     <!-- CSS Files -->
     <link href="assets/css/material-dashboard.css?v=2.1.0" rel="stylesheet" />
     <!-- CSS Just for demo purpose, don't include it in your project -->
     <link href="assets/demo/demo.css" rel="stylesheet" />
+    <style>
+        .sidebar .logo {
+            text-align: center;
+            padding: 18px 0;
+        }
+
+        .sidebar .logo a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .sidebar .logo img {
+            max-width: 140px;
+            height: auto;
+        }
+
+        .sidebar .sidebar-wrapper {
+            padding-top: 1rem;
+        }
+
+        .sidebar .nav .nav-item {
+            margin: 0.35rem 0;
+        }
+
+        .sidebar .nav .nav-link {
+            border-radius: 1rem;
+            padding: 0.85rem 1rem;
+            margin: 0 0.75rem;
+            transition: all .25s ease;
+            color: rgba(255, 255, 255, .92);
+        }
+
+        .sidebar .nav .nav-link i.material-icons {
+            font-size: 1.25rem;
+            margin-right: 0.85rem;
+        }
+
+        .sidebar .nav .nav-link:hover,
+        .sidebar .nav .nav-item.active .nav-link {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .navbar {
+            padding: 0.8rem 1rem;
+        }
+
+        .navbar .navbar-brand {
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: .02em;
+        }
+
+        .navbar .navbar-nav .nav-item a {
+            color: #fff;
+            opacity: .9;
+            transition: opacity .2s ease;
+        }
+
+        .navbar .navbar-nav .nav-item a:hover {
+            opacity: 1;
+        }
+
+        .footer {
+            padding: 0.9rem 0;
+            background: rgba(255, 255, 255, .03);
+            border-top: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .footer .copyright {
+            font-size: .92rem;
+            color: #cfd8dc;
+        }
+
+        .card .card-header.card-header-primary {
+            background: linear-gradient(135deg, #7b1fa2, #9c27b0);
+        }
+
+        .card .card-header h4,
+        .card .card-header p {
+            color: #fff;
+        }
+
+        .table thead th {
+            color: #ffffff;
+            opacity: .85;
+            letter-spacing: .02em;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(255, 255, 255, .04);
+        }
+
+        .btn-primary {
+            background-color: #8e24aa;
+            border-color: #7b1fa2;
+        }
+
+        .btn-primary:hover {
+            background-color: #9c27b0;
+            border-color: #8e24aa;
+        }
+
+        .btn.btn-success {
+            background-color: #43a047;
+            border-color: #388e3c;
+        }
+    </style>
 </head>
 
 <body class="dark-edition">
@@ -52,53 +163,49 @@
                     </li>
                     <li class="nav-item ">
                         <a class="nav-link" href="addsuppliers.php">
-                            <i class="material-icons">person</i>
-                            <p>Add users</p>
+                            <i class="material-icons">person_add</i>
+                            <p>Add Users</p>
                         </a>
-                        
                     </li>
                     <li class="nav-item ">
                         <a class="nav-link" href="add_products.php">
-                        <i class="material-icons">add</i>
-                        <p>Add Products</p>
+                            <i class="material-icons">add_box</i>
+                            <p>Add Products</p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="products_list.php">
-                        <i class="material-icons">list</i>
-                        <p>Product List</p>
-                        </a>
-                        
-                    </li>
-                     <li class="nav-item ">
-                        <a class="nav-link" href="manageuser.php">
-                            <i class="material-icons">person</i>
-                            <p>Manage users</p>
+                            <i class="material-icons">view_list</i>
+                            <p>Products List</p>
                         </a>
                     </li>
                     <li class="nav-item ">
-            <a class="nav-link" href="activity.php">
-              <i class="material-icons">timeline</i>
-              <p>Activities</p>
-            </a>
-          </li>
-                   
+                        <a class="nav-link" href="manageuser.php">
+                            <i class="material-icons">group</i>
+                            <p>Manage Users</p>
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="activity.php">
+                            <i class="material-icons">timeline</i>
+                            <p>Activities</p>
+                        </a>
+                    </li>
                     <li class="nav-item ">
                         <a class="nav-link" href="profile.php">
-                            <icons-image _ngcontent-aye-c22="" _nghost-aye-c19=""><i _ngcontent-aye-c19="" class="material-icons icon-image-preview">settings</i></icons-image>
-                            <p>setting</p>
+                            <i class="material-icons">settings</i>
+                            <p>Settings</p>
                         </a>
                     </li>
                     <li class="nav-item ">
                         <a class="nav-link" href="salesofday.php">
-                            <i class="material-icons">library_books</i>
-                            <p>sales</p>
+                            <i class="material-icons">bar_chart</i>
+                            <p>Sales</p>
                         </a>
                     </li>
-
                     <li class="nav-item ">
                         <a class="nav-link" href="../../chat/login.php">
-                            <i class="material-icons">notifications</i>
+                            <i class="material-icons">chat</i>
                             <p>Discussion</p>
                         </a>
                     </li>
